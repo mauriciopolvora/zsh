@@ -106,7 +106,7 @@ Turn on the gitleaks pre-commit hook once per clone:
 git config core.hooksPath .githooks
 ```
 
-CI (`.github/workflows/ci.yml`) runs gitleaks on the new commits of each PR and push, `zsh -n` on the zsh files and `sh -n` on `install.sh`.
+CI (`.github/workflows/ci.yml`) runs gitleaks on the new commits of each PR and push, `zsh -n` on the zsh files and `sh -n` on `install.sh`. It also runs `node scripts/check-folders.mjs`, which fails on a folder with more than 40 files unless `lint/folders.json` gives a reason.
 
 ## Inspiration
 
